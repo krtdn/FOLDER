@@ -1,0 +1,297 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="description" content="KILOS Dashboard" />
+  <title>KILOS Dashboard</title>
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="Dashboard.css" />
+</head>
+<body>
+
+<div class="layout">
+
+  <!-- ─── SIDEBAR ─── -->
+  <aside class="sidebar">
+    <div class="sidebar-logo">KILOS</div>
+
+    <nav class="sidebar-nav">
+      <a href="Dashboard.html" class="nav-item active">
+        <svg class="nav-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+          <rect x="3" y="3" width="7" height="7"/><rect x="14" y="3" width="7" height="7"/>
+          <rect x="3" y="14" width="7" height="7"/><rect x="14" y="14" width="7" height="7"/>
+        </svg>
+        Overview
+      </a>
+      <a href="Inventory.html" class="nav-item">
+        <svg class="nav-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+          <path d="M16.5 9.4 7.55 4.24"/><path d="M21 16V8a2 2 0 0 0-1-1.73l-7-4a2 2 0 0 0-2 0l-7 4A2 2 0 0 0 3 8v8a2 2 0 0 0 1 1.73l7 4a2 2 0 0 0 2 0l7-4A2 2 0 0 0 21 16z"/>
+          <polyline points="3.29 7 12 12 20.71 7"/><line x1="12" y1="22" x2="12" y2="12"/>
+        </svg>
+        Inventory
+      </a>
+      <a href="TaskMonitor.html" class="nav-item">
+        <svg class="nav-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+          <rect x="5" y="2" width="14" height="20" rx="2" ry="2"/><line x1="9" y1="7" x2="15" y2="7"/>
+          <line x1="9" y1="11" x2="15" y2="11"/><line x1="9" y1="15" x2="12" y2="15"/>
+        </svg>
+        Task Monitor
+      </a>
+      <a href="LostAndFound.html" class="nav-item">
+        <svg class="nav-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+          <circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/>
+        </svg>
+        Lost and Found
+      </a>
+      <a href="IncidentReport.html" class="nav-item">
+        <svg class="nav-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+          <path d="m21.73 18-8-14a2 2 0 0 0-3.48 0l-8 14A2 2 0 0 0 4 21h16a2 2 0 0 0 1.73-3Z"/>
+          <line x1="12" y1="9" x2="12" y2="13"/><line x1="12" y1="17" x2="12.01" y2="17"/>
+        </svg>
+        Incident Report
+      </a>
+      <a href="Logs.html" class="nav-item">
+        <svg class="nav-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+          <path d="M8 21h12a2 2 0 0 0 2-2v-2H10v2a2 2 0 1 1-4 0V5a2 2 0 1 0-4 0v3h4"/>
+          <path d="M19 17V5a2 2 0 0 0-2-2H4"/><line x1="13" y1="11" x2="17" y2="11"/>
+          <line x1="13" y1="15" x2="17" y2="15"/>
+        </svg>
+        Logs
+      </a>
+      <a href="Profile.html" class="nav-item">
+        <svg class="nav-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+          <path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"/>
+          <circle cx="12" cy="7" r="4"/>
+        </svg>
+        Profile
+      </a>
+      <a href="ManageAccounts.html" class="nav-item">
+        <svg class="nav-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+          <path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"/>
+          <circle cx="9" cy="7" r="4"/>
+          <path d="M23 21v-2a4 4 0 0 0-3-3.87"/><path d="M16 3.13a4 4 0 0 1 0 7.75"/>
+        </svg>
+        Manage Accounts
+      </a>
+    </nav>
+
+    <div class="sidebar-footer">
+      <button class="nav-item logout-btn" onclick="handleLogout()">
+        <svg class="nav-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+          <path d="M9 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h4"/>
+          <polyline points="16 17 21 12 16 7"/><line x1="21" y1="12" x2="9" y2="12"/>
+        </svg>
+        Log Out
+      </button>
+    </div>
+  </aside>
+
+  <!-- ─── MAIN AREA ─── -->
+  <div class="main-wrapper">
+
+    <!-- Top Header -->
+    <header class="top-header">
+      <div class="header-titles">
+        <h1 class="header-title">Dashboard</h1>
+        <p class="header-sub">Welcome, <span id="username-display">User</span>!</p>
+      </div>
+      <div class="header-actions">
+        <button class="icon-btn notif-btn">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M18 8A6 6 0 0 0 6 8c0 7-3 9-3 9h18s-3-2-3-9"/>
+            <path d="M13.73 21a2 2 0 0 1-3.46 0"/>
+          </svg>
+          <span class="notif-dot"></span>
+        </button>
+        <button class="icon-btn profile-btn">
+          <svg width="32" height="32" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round">
+            <circle cx="12" cy="12" r="10"/>
+            <circle cx="12" cy="8" r="3"/>
+            <path d="M6.168 18.849A4 4 0 0 1 10 16h4a4 4 0 0 1 3.834 2.855"/>
+          </svg>
+        </button>
+      </div>
+    </header>
+
+    <!-- Scrollable Content -->
+    <div class="content-area">
+
+      <!-- Center sections -->
+      <div class="sections-col">
+
+        <!-- Inventory Overview -->
+        <div class="card">
+          <div class="card-header">
+            <h2 class="card-title">Inventory Overview</h2>
+            <div class="stat-row">
+              <div class="stat-item">
+                <span class="stat-num">0</span>
+                <span class="stat-label">Total Assets</span>
+              </div>
+              <div class="stat-item">
+                <span class="stat-num damaged">0</span>
+                <span class="stat-label">Damaged</span>
+              </div>
+              <div class="stat-item">
+                <span class="stat-num need-repair">0</span>
+                <span class="stat-label">Need Repair</span>
+              </div>
+              <div class="stat-item">
+                <span class="stat-num under-repair">0</span>
+                <span class="stat-label">Under Repair</span>
+              </div>
+            </div>
+          </div>
+          <div class="tab-group">
+            <button class="tab active" onclick="switchTab(this, 'assets-table')">Assets</button>
+            <button class="tab" onclick="switchTab(this, 'consumables-table')">Consumables</button>
+          </div>
+          <table class="data-table" id="assets-table">
+            <thead>
+              <tr>
+                <th>ID</th>
+                <th>Equipment</th>
+                <th>Condition</th>
+                <th>Purchase Date</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr><td colspan="4" class="empty-msg">No data available</td></tr>
+            </tbody>
+          </table>
+          <table class="data-table hidden" id="consumables-table">
+            <thead>
+              <tr>
+                <th>ID</th>
+                <th>Equipment</th>
+                <th>Condition</th>
+                <th>Purchase Date</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr><td colspan="4" class="empty-msg">No data available</td></tr>
+            </tbody>
+          </table>
+        </div>
+
+        <!-- Incident Reports -->
+        <div class="card">
+          <div class="card-header">
+            <h2 class="card-title">Recent Incident Reports</h2>
+            <div class="stat-row">
+              <div class="stat-item">
+                <span class="stat-num">0</span>
+                <span class="stat-label">Total Incidents</span>
+              </div>
+              <div class="stat-item">
+                <span class="stat-num damaged">0</span>
+                <span class="stat-label">Pending</span>
+              </div>
+              <div class="stat-item">
+                <span class="stat-num completed">0</span>
+                <span class="stat-label">Resolved</span>
+              </div>
+            </div>
+          </div>
+          <table class="data-table">
+            <thead>
+              <tr>
+                <th>ID</th>
+                <th>Title</th>
+                <th>Severity</th>
+                <th>Status</th>
+                <th>Date &amp; Time</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr><td colspan="5" class="empty-msg">No data available</td></tr>
+            </tbody>
+          </table>
+        </div>
+
+        <!-- Lost and Found -->
+        <div class="card">
+          <div class="card-header">
+            <h2 class="card-title">Lost and Found</h2>
+            <div class="stat-item">
+              <span class="stat-num need-repair">0</span>
+              <span class="stat-label">Unclaimed Items</span>
+            </div>
+          </div>
+          <table class="data-table">
+            <thead>
+              <tr>
+                <th>ID</th>
+                <th>Item Description</th>
+                <th>Location Found</th>
+                <th>Date Found</th>
+                <th>Status</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr><td colspan="5" class="empty-msg">No data available</td></tr>
+            </tbody>
+          </table>
+        </div>
+
+      </div><!-- /sections-col -->
+
+      <!-- Task Overview Panel -->
+      <div class="task-panel card">
+        <h2 class="card-title" style="margin-bottom:16px">Task Overview</h2>
+
+        <div class="task-counters">
+          <div class="task-counter completed-counter">
+            <span class="counter-num completed">0</span>
+            <span class="counter-label completed">Completed</span>
+          </div>
+          <div class="task-counter inprogress-counter">
+            <span class="counter-num in-progress">0</span>
+            <span class="counter-label in-progress">In Progress</span>
+          </div>
+          <div class="task-counter pending-counter">
+            <span class="counter-num pending">0</span>
+            <span class="counter-label pending">Pending</span>
+          </div>
+        </div>
+
+        <div class="task-list" id="task-list">
+          <p class="empty-msg">No tasks available</p>
+        </div>
+      </div>
+
+    </div><!-- /content-area -->
+  </div><!-- /main-wrapper -->
+
+</div><!-- /layout -->
+
+<script>
+  window.addEventListener('DOMContentLoaded', function () {
+    const username = localStorage.getItem('kilos_username');
+    if (username) {
+      document.getElementById('username-display').textContent = username;
+    } else {
+      window.location.href = 'Login.html';
+    }
+  });
+
+  function handleLogout() {
+    localStorage.removeItem('kilos_username');
+    window.location.href = 'Login.html';
+  }
+
+  function switchTab(btn, tableId) {
+    // deactivate all tabs in this card
+    const tabs = btn.closest('.tab-group').querySelectorAll('.tab');
+    tabs.forEach(t => t.classList.remove('active'));
+    btn.classList.add('active');
+    // hide all tables in this card
+    const card = btn.closest('.card');
+    card.querySelectorAll('.data-table').forEach(t => t.classList.add('hidden'));
+    document.getElementById(tableId).classList.remove('hidden');
+  }
+</script>
+
+</body>
+</html>

@@ -1,0 +1,64 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Exported from Figma">
+  <title>KILOS Login</title>
+  <link href="https://fonts.googleapis.com/css?family=Poppins&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="Login.css">
+</head>
+<body>
+<div class="login-container">
+  <!-- Left Panel - Form -->
+  <div class="login-form-panel">
+    <div class="form-content">
+      <h1 class="kilos-logo">KILOS</h1>
+      <h2 class="form-title">SIGN UP</h2>
+      
+      <form onsubmit="handleLogin(event)">
+        <div class="form-group">
+          <label for="username">Username</label>
+          <input type="text" id="username" name="username" placeholder="" required>
+        </div>
+
+        <div class="form-group">
+          <label for="password">Password</label>
+          <input type="password" id="password" name="password" placeholder="" required>
+        </div>
+
+        <button type="submit" class="login-btn">Log In</button>
+      </form>
+    </div>
+  </div>
+
+  <!-- Right Panel - Background Image -->
+  <div class="login-image-panel">
+    <img src="https://scontent.fmnl4-2.fna.fbcdn.net/v/t39.30808-1/476497905_2833510946830107_6052133993828110306_n.jpg?stp=dst-jpg_s200x200_tt6&_nc_cat=105&ccb=1-7&_nc_sid=1d2534&_nc_eui2=AeFqGgnc_5M1vthPs328449dh_kgfDfU4EeH-SB8N9TgR0LEZN4DUK7v0XblVIB5AYnp6Sj_REl5qvub94U_YHsi&_nc_ohc=zlf9cJQkf_0Q7kNvwF4o2ix&_nc_oc=AdrKXml975q6FxWOcFqogOhe6a5NGt5wGsjT3s3oHWSi-kNqikE5hLlHhcRrLe42H0U&_nc_zt=24&_nc_ht=scontent.fmnl4-2.fna&_nc_gid=Qjts1X4oDXjdlgxIK6bXZQ&oh=00_Af0cVVYLoeTLn3UjlHhX2LCUyfwlrdgsijDqxKj3WpBOYg&oe=69F10548" alt="Kilos Workspace" class="background-image">
+  </div>
+</div>
+
+</body>
+<script>
+
+  function handleLogin(event) {
+    event.preventDefault();
+    const username = document.getElementById('username').value;
+    const password = document.getElementById('password').value;
+    
+    if (username && password) {
+      // Store username in localStorage
+      localStorage.setItem('kilos_username', username);
+      // Redirect to dashboard with absolute path
+      setTimeout(() => {
+        window.location.href = './Dashboard.html';
+      }, 100);
+    } else {
+      alert('Please fill in all fields');
+    } 
+  
+
+  }
+</script>
+</html>
